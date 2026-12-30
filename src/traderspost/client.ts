@@ -1,8 +1,6 @@
 // The TradersPost API, called from the page with the SDK.
 import { createClient } from '@traderspost/sdk'
-import { API } from '../config.ts'
-import { SignedOutError } from './session.ts'
-import { session } from './signed-in.ts'
+import { signIn } from './sign-in.ts'
 
 const RETRIES = 2
 
@@ -19,29 +17,7 @@ const patientFetch: typeof fetch = async (input, init) => {
     }
 }
 
-/** The page starts over and asks to sign in. */
-function startOver(): void {
-    session.forget()
-    location.reload()
-}
-
 export const traderspost = createClient({
-    baseUrl: API,
-    tokenProvider: async () => {
-        try {
-            return await session.token()
-        } catch (error) {
-            if (error instanceof SignedOutError) {
-                startOver()
-            }
-            throw error
-        }
-    },
+    ...signIn.clientOptions,
     fetch: patientFetch,
-    onResponse: ({ status }) => {
-        if (status === 401) {
-            // The sign-in was ended somewhere else, as in the account settings.
-            startOver()
-        }
-    },
 })
