@@ -93,7 +93,12 @@ function statusOf(books: AccountBook[]): [string, Standing] {
     }
     const live = links.filter(link => link === 'live').length
 
-    return links.includes('connecting')
+    // The stream of a broker that cannot be reached never opens, and its row says so.
+    const isWaiting = books.some(
+        ({ link, read }) => link === 'connecting' && read !== 'failed',
+    )
+
+    return isWaiting
         ? ['Connecting', 'wait']
         : links.includes('lost')
           ? ['Reconnecting', 'wait']
