@@ -1,8 +1,14 @@
 import type { AccountBook } from '@traderspost/accounts'
-import { LINK_NOTES } from '@traderspost/accounts/text'
+import { LINK_NOTES, PRICES_REFUSED_NOTE } from '@traderspost/accounts/text'
 
 /** What a person should know about an account before they trust its numbers, or empty. */
-export function noteOf({ account, read, balance, link }: AccountBook): string {
+export function noteOf({
+    account,
+    read,
+    balance,
+    link,
+    arePricesRefused,
+}: AccountBook): string {
     if (!account.enabled) {
         return 'Turned off in TradersPost'
     }
@@ -14,6 +20,10 @@ export function noteOf({ account, read, balance, link }: AccountBook): string {
     }
     if (balance.state === 'unreported') {
         return 'This broker does not report a balance'
+    }
+
+    if (arePricesRefused) {
+        return PRICES_REFUSED_NOTE
     }
 
     return read === 'loading' || link === 'connecting'

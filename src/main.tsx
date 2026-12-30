@@ -17,7 +17,12 @@ await startApp({
         )
         show(
             <PortfolioPage
-                portfolio={new Portfolio(traderspost, stream, accounts)}
+                portfolio={
+                    new Portfolio(traderspost, stream, accounts, {
+                        // The page shows only the open orders.
+                        history: false,
+                    })
+                }
             />,
         )
     },
