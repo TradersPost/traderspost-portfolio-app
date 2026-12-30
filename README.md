@@ -51,6 +51,7 @@ Then try this:
 2. Choose an account: the total, the positions and the orders are then only of that one.
 3. Open **MNQ** in the positions: one account is long and another is short, so the row says what you have in all.
 4. Switch to **Paper**. Real money and paper are never added up.
+5. Open the settings for the light theme, and for a sound or a voice when an order fills in any of the accounts.
 
 It works on a phone too:
 
@@ -103,6 +104,37 @@ portfolio.onChange(() => {
 - **Prices are those of the last trade.** Amounts are worked out with the numbers of JavaScript: they are to look at, not for your books.
 - **The App Kit is not on npm yet.** Its packages are installed from its GitHub release, which `.npmrc` allows.
 - **There is no server.** The tokens are in the `sessionStorage` of the open tab and gone when it closes. [SECURITY.md](SECURITY.md) has more.
+
+## Keep it on your server
+
+The app remembers the theme and the sounds in the browser. To have that on every device of a person, keep it on your server. It is one call,
+as the first thing in `open` of [`main.tsx`](src/main.tsx), when the person is signed in and before the page is drawn:
+
+```ts
+import { openServerStorage, setStorage } from '@traderspost/accounts'
+
+setStorage(
+    await openServerStorage({
+        // Everything of this person: { 'traderspost-theme': 'light', ... }
+        load: () => fetch('/api/kept').then(answer => answer.json()),
+        save: async (key, value) => {
+            const answer = await fetch(`/api/kept/${encodeURIComponent(key)}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(value),
+                keepalive: true,
+            })
+            if (!answer.ok) {
+                throw new Error(`Not saved: ${answer.status}`)
+            }
+        },
+    }),
+)
+```
+
+Nothing else in the app changes: the parts of the App Kit keep theirs there, and what you add with `readStored` and `writeStored` goes there too. Your server needs a sign-in of its own and one
+table with the person, the key and the value. More is in the
+[App Kit](https://github.com/TradersPost/traderspost-app-kit/tree/main/packages/accounts#keep-it-on-your-server). The tokens of TradersPost stay in the tab.
 
 ## Make it yours
 

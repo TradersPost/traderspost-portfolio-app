@@ -98,6 +98,15 @@ test('nothing is wider than a phone', async ({ page }) => {
     ).toBe(375)
 })
 
+test('the light theme is there again after a reload', async ({ page }) => {
+    await signIn(page)
+    await page.getByRole('button', { name: 'Settings' }).click()
+    await page.getByRole('radio', { name: 'Light' }).check({ force: true })
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+})
+
 test('signs out', async ({ page }) => {
     await signIn(page)
     await page.getByRole('button', { name: 'Sign out' }).click()

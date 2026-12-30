@@ -1,6 +1,14 @@
-import type { AccountBook, Portfolio } from '@traderspost/accounts'
-import { CONNECT_PAGE, Segments, TopBar, useStore } from '@traderspost/react'
+import type { AccountBook, Portfolio, Signals } from '@traderspost/accounts'
+import {
+    CONNECT_PAGE,
+    Segments,
+    SettingsButton,
+    SignalToasts,
+    TopBar,
+    useStore,
+} from '@traderspost/react'
 import { useEffect, useState } from 'react'
+import { theme } from '../theme.ts'
 import { signIn } from '../traderspost/sign-in.ts'
 import { Trails } from '../trail.ts'
 import { Accounts } from './Accounts.tsx'
@@ -21,7 +29,13 @@ const MODES = [
 const signOut = () => signIn.end()
 
 /** Everything the person has at their brokers, on one page. */
-export function PortfolioPage({ portfolio }: { portfolio: Portfolio }) {
+export function PortfolioPage({
+    portfolio,
+    signals,
+}: {
+    portfolio: Portfolio
+    signals: Signals
+}) {
     useStore(portfolio, DRAW_MS)
     const [trails] = useState(() => new Trails(portfolio))
     useStore(trails)
@@ -50,7 +64,12 @@ export function PortfolioPage({ portfolio }: { portfolio: Portfolio }) {
 
     return (
         <>
-            <TopBar status={status} kind={kind} onSignOut={signOut}>
+            <TopBar
+                status={status}
+                kind={kind}
+                end={<SettingsButton theme={theme} signals={signals} />}
+                onSignOut={signOut}
+            >
                 <Segments
                     label="Accounts to show"
                     name="mode"
@@ -89,6 +108,7 @@ export function PortfolioPage({ portfolio }: { portfolio: Portfolio }) {
                 <Holdings portfolio={portfolio} books={books} />
                 <Orders portfolio={portfolio} books={books} />
             </main>
+            <SignalToasts signals={signals} />
         </>
     )
 }
