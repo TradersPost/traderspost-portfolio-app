@@ -14,7 +14,7 @@ export const ModeSwitch = ({
     onChoose: (mode: Mode) => void
 }) => (
     <fieldset className={styles.modes}>
-        <legend className="hint">Accounts to show</legend>
+        <legend className="tp-hint">Accounts to show</legend>
         {(['live', 'paper'] as const).map(one => (
             <label key={one}>
                 <input

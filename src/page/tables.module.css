@@ -12,7 +12,7 @@
 .table :is(th, td) {
     height: 44px;
     padding: 6px 14px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--tp-line);
     font-weight: 400;
     text-align: left;
 }
@@ -21,7 +21,7 @@
 }
 .table thead th {
     height: 34px;
-    color: var(--muted);
+    color: var(--tp-muted);
     font-size: 13px;
 }
 .table [data-number] {
@@ -36,8 +36,8 @@
 .empty {
     margin: 10px 0 0;
     padding: 22px 0;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
+    border-top: 1px solid var(--tp-line);
+    color: var(--tp-muted);
 }
 /* Above what every head of a row has. */
 .table .symbol {
@@ -60,7 +60,7 @@
         grid-template-columns: 1fr 1fr 1fr;
         gap: 8px 12px;
         padding: 12px 8px;
-        border-bottom: 1px solid var(--line);
+        border-bottom: 1px solid var(--tp-line);
     }
     .table tr :is(th, td):is(:first-child, :nth-child(n)) {
         height: auto;
@@ -75,7 +75,7 @@
     .table td::before {
         content: attr(data-label);
         display: block;
-        color: var(--muted);
+        color: var(--tp-muted);
         font-size: 12px;
     }
 }

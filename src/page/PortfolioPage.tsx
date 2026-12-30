@@ -1,10 +1,9 @@
 import type { AccountBook, Portfolio } from '@traderspost/accounts'
+import { CONNECT_PAGE, TopBar, useStore } from '@traderspost/react'
 import { useEffect, useState } from 'react'
+import { signIn } from '../traderspost/sign-in.ts'
 import { Trails } from '../trail.ts'
-import { CONNECT_PAGE } from '../ui/brokers.ts'
-import { useStore } from '../ui/use-store.ts'
 import { Accounts } from './Accounts.tsx'
-import { Header, type Standing } from './Header.tsx'
 import { Holdings } from './Holdings.tsx'
 import { ModeSwitch } from './ModeSwitch.tsx'
 import { Orders } from './Orders.tsx'
@@ -13,6 +12,8 @@ import { Totals } from './Totals.tsx'
 
 /** Prices come faster than anyone reads. */
 const DRAW_MS = 100
+
+const signOut = () => signIn.end()
 
 /** Everything the person has at their brokers, on one page. */
 export function PortfolioPage({ portfolio }: { portfolio: Portfolio }) {
@@ -29,7 +30,7 @@ export function PortfolioPage({ portfolio }: { portfolio: Portfolio }) {
     if (portfolio.books.length === 0) {
         return (
             <>
-                <Header status="No accounts" standing="wait" />
+                <TopBar status="No accounts" kind="wait" onSignOut={signOut} />
                 <main className={styles.none}>
                     <h1>Connect your first broker</h1>
                     <p>Its accounts are here as soon as you have.</p>
@@ -40,11 +41,11 @@ export function PortfolioPage({ portfolio }: { portfolio: Portfolio }) {
             </>
         )
     }
-    const [status, standing] = statusOf(all)
+    const [status, kind] = statusOf(all)
 
     return (
         <>
-            <Header status={status} standing={standing}>
+            <TopBar status={status} kind={kind} onSignOut={signOut}>
                 <ModeSwitch
                     mode={mode}
                     counts={{
@@ -56,7 +57,7 @@ export function PortfolioPage({ portfolio }: { portfolio: Portfolio }) {
                         setChosen(null)
                     }}
                 />
-            </Header>
+            </TopBar>
             <main className={styles.page}>
                 <Totals
                     portfolio={portfolio}
@@ -83,13 +84,13 @@ export function PortfolioPage({ portfolio }: { portfolio: Portfolio }) {
 }
 
 /** Whether what is shown moves by itself. */
-function statusOf(books: AccountBook[]): [string, Standing] {
+function statusOf(books: AccountBook[]): [text: string, kind: 'live' | 'wait'] {
     const links = books.map(({ link }) => link)
     if (links.every(link => link === 'live')) {
         return ['Live', 'live']
     }
     if (links.includes('elsewhere')) {
-        return ['Open in another tab', 'part']
+        return ['Open in another tab', 'wait']
     }
     const live = links.filter(link => link === 'live').length
 
@@ -102,5 +103,5 @@ function statusOf(books: AccountBook[]): [string, Standing] {
         ? ['Connecting', 'wait']
         : links.includes('lost')
           ? ['Reconnecting', 'wait']
-          : [`${live} of ${links.length} accounts live`, 'part']
+          : [`${live} of ${links.length} accounts live`, 'wait']
 }

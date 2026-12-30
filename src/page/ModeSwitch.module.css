@@ -6,19 +6,19 @@
     position: relative;
     padding: 6px 12px;
     border-radius: 7px;
-    color: var(--muted);
+    color: var(--tp-muted);
     cursor: pointer;
 }
 .modes label:hover {
-    color: var(--text);
+    color: var(--tp-text);
 }
 .modes label:has(:checked) {
-    background: var(--line);
-    color: var(--text);
+    background: var(--tp-line);
+    color: var(--tp-text);
     font-weight: 700;
 }
 .modes label:has(:focus-visible) {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--tp-accent);
 }
 .modes label:has(:disabled) {
     opacity: 0.5;

@@ -5,8 +5,8 @@
     background: #131c24;
 }
 .row[data-chosen] {
-    background: var(--raised);
-    box-shadow: inset 3px 0 var(--accent);
+    background: var(--tp-raised);
+    box-shadow: inset 3px 0 var(--tp-accent);
 }
 .account {
     display: flex;
@@ -22,7 +22,7 @@
     display: block;
 }
 .account small {
-    color: var(--muted);
+    color: var(--tp-muted);
     font-weight: 400;
 }
 .account .logo {
@@ -42,7 +42,7 @@
     justify-self: end;
     height: 4px;
     border-radius: 4px 0 0 4px;
-    background: var(--accent);
+    background: var(--tp-accent);
     transition: width 0.4s;
 }
 @media (max-width: 760px) {

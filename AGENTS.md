@@ -10,8 +10,10 @@ no server of its own. It is made with the [TradersPost App Kit](https://github.c
 | Package                 | What it does here                                                                           |
 | ----------------------- | ------------------------------------------------------------------------------------------- |
 | `@traderspost/accounts` | All of the numbers: accounts, positions, orders, profit, balances, their totals and wording |
+| `@traderspost/react`    | The sign-in page, the top bar, totals, broker logos, `Pending` and `useStore`               |
 | `@traderspost/sign-in`  | The sign-in to TradersPost, its tokens and their renewal                                    |
 | `@traderspost/mock`     | The pretend API of `npm run demo` and the tests                                             |
+| `@traderspost/vite`     | The security policy, the license texts and the port of the build                            |
 
 A change of one of these is made in that repository, not in `node_modules`. How something looks is here.
 
@@ -42,10 +44,9 @@ A change of one of these is made in that repository, not in `node_modules`. How 
 | ------------------ | ------------------------------------------------------------------ |
 | `src/page/`        | The page: totals, the live line, accounts, positions and orders    |
 | `src/traderspost/` | The sign-in and the client of the API                              |
-| `src/welcome/`     | The sign-in page                                                   |
-| `src/ui/`          | What the components share: broker logos, `Pending`, `useStore`     |
+| `src/welcome/`     | The words of the sign-in page                                      |
 | `src/trail.ts`     | The line of what the accounts were worth since the page was opened |
-| `src/text.ts`      | Amounts with their currency, and notes about an account            |
+| `src/text.ts`      | Notes about an account                                             |
 | `src/main.tsx`     | Shows the sign-in or the page                                      |
 | `mock/`            | Runs the app on invented accounts. Not part of the build           |
 | `test/`, `e2e/`    | Unit tests (Vitest) and browser tests (Playwright)                 |
