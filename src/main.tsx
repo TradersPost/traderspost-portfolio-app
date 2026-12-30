@@ -6,7 +6,7 @@ import { createRoot } from 'react-dom/client'
 import { PortfolioPage } from './page/PortfolioPage.tsx'
 import { WaitingPage } from './page/WaitingPage.tsx'
 import { traderspost } from './traderspost/client.ts'
-import { comeBack, session } from './traderspost/signed-in.ts'
+import { signIn } from './traderspost/sign-in.ts'
 import { SignIn } from './welcome/SignIn.tsx'
 
 if (location.hostname === 'localhost') {
@@ -20,13 +20,13 @@ if (root === null) {
 const page = createRoot(root)
 const show = (shown: ReactNode) => page.render(<StrictMode>{shown}</StrictMode>)
 
-const result = await comeBack()
-if (session.isSignedIn) {
+const result = await signIn.resume()
+if (signIn.isSignedIn) {
     show(<WaitingPage />)
     try {
         const { stream, accounts } = await openAccounts(
             traderspost,
-            session.scopes,
+            signIn.scopes,
         )
         show(
             <PortfolioPage

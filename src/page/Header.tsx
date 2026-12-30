@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import logo from '../assets/traderspost-logo.svg'
-import { signOut } from '../traderspost/signed-in.ts'
+import { signIn } from '../traderspost/sign-in.ts'
 import styles from './Header.module.css'
 
 /** How the page stands: `live`, still on its way, or with something that is not live. */
@@ -21,7 +21,7 @@ export const Header = ({
         <output id="status" className={styles.status} data-standing={standing}>
             {status}
         </output>
-        <button type="button" className="link" onClick={() => signOut()}>
+        <button type="button" className="link" onClick={() => signIn.end()}>
             Sign out
         </button>
     </header>

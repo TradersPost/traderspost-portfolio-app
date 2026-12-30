@@ -10,6 +10,7 @@ no server of its own. It is made with the [TradersPost App Kit](https://github.c
 | Package                 | What it does here                                                                           |
 | ----------------------- | ------------------------------------------------------------------------------------------- |
 | `@traderspost/accounts` | All of the numbers: accounts, positions, orders, profit, balances, their totals and wording |
+| `@traderspost/sign-in`  | The sign-in to TradersPost, its tokens and their renewal                                    |
 | `@traderspost/mock`     | The pretend API of `npm run demo` and the tests                                             |
 
 A change of one of these is made in that repository, not in `node_modules`. How something looks is here.
@@ -30,7 +31,7 @@ A change of one of these is made in that repository, not in `node_modules`. How 
 2. **Real money and paper are never added up,** and neither are two currencies.
 3. **A total says what is missing.** When the balance or the profit of an account is not known, name the account. Never count it as zero.
 4. **A total waits for all accounts.** One that grows as each account is read would look like a profit.
-5. **A refresh token is used once.** `src/traderspost/session.ts` removes it before it is sent. Sending one twice ends the sign-in.
+5. **A refresh token is used once.** `@traderspost/sign-in` takes care of it. Do not read or store the tokens yourself.
 6. **No secret in the code or in `.env`.** `VITE_` variables end up in the page. The app needs no client secret.
 7. **No script from another site,** and no wider `Content-Security-Policy` than needed: any script in the page can read the tokens.
 8. **No polling.** Positions, orders and balances are read once, then the stream tells of changes.
