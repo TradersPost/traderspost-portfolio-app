@@ -1,22 +1,28 @@
-import type {
-    AccountBook,
-    HeldPosition,
-    Holding,
-    Portfolio,
-} from '@traderspost/accounts'
+import type { AccountBook, Holding, Portfolio } from '@traderspost/accounts'
 import {
-    amountText,
-    listOf,
+    heldText,
     percentText,
-    positionText,
     priceOrNone,
     profitIn,
     wayOf,
 } from '@traderspost/accounts/text'
-import { BrokerLogo } from '@traderspost/react'
-import { Fragment, useState } from 'react'
+import { AccountName, AccountNames, Table } from '@traderspost/react'
+import { useState } from 'react'
 import styles from './Holdings.module.css'
-import tables from './tables.module.css'
+
+/** What is held of a symbol, together or in one account. */
+interface Row {
+    key: string
+    symbol: string
+    /** Less than zero is short. */
+    quantity: number
+    price: number | null
+    profit: number | null
+    currency: string
+    parts: Holding['parts']
+    /** Whether it is one account of the row above it. */
+    isPart: boolean
+}
 
 const keyOf = ({ symbol, assetClass }: Holding) => `${assetClass} ${symbol}`
 
@@ -41,45 +47,130 @@ export function Holdings({
 
             return next
         })
+    const rows = holdings.flatMap(holding => {
+        const { parts } = holding
+        const isOpen = parts.length > 1 && opened.has(keyOf(holding))
+
+        return [
+            {
+                ...holding,
+                key: keyOf(holding),
+                currency: holding.currency ?? 'USD',
+                isPart: false,
+            },
+            ...(isOpen ? parts.map(part => rowOf(holding, part)) : []),
+        ]
+    })
 
     return (
         <section aria-label="Positions">
             <h2>Positions</h2>
-            {holdings.length === 0 ? (
-                <p className={tables.empty}>{emptyText(books)}</p>
+            {rows.length === 0 ? (
+                <p className={styles.empty}>{emptyText(books)}</p>
             ) : (
-                <div className={tables.wrap}>
-                    <table className={tables.table}>
-                        <thead>
-                            <tr>
-                                <th scope="col">Symbol</th>
-                                <th scope="col">Position</th>
-                                <th scope="col">In</th>
-                                <th scope="col" data-number>
-                                    Average price
-                                </th>
-                                <th scope="col" data-number>
-                                    Price
-                                </th>
-                                <th scope="col" data-number>
-                                    Open profit
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {holdings.map(holding => (
-                                <Rows
-                                    key={keyOf(holding)}
-                                    holding={holding}
-                                    isOpen={opened.has(keyOf(holding))}
-                                    onToggle={() => toggle(keyOf(holding))}
-                                />
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
+                <Table
+                    cards="named"
+                    rows={rows}
+                    keyOfRow={({ key }) => key}
+                    levelOf={({ isPart }) => (isPart ? 1 : 0)}
+                    columns={[
+                        {
+                            name: 'Symbol',
+                            isHead: true,
+                            cell: ({ key, symbol, parts, isPart }) =>
+                                isPart ? (
+                                    <span className="tp-hint">{symbol}</span>
+                                ) : parts.length === 1 ? (
+                                    symbol
+                                ) : (
+                                    <button
+                                        type="button"
+                                        className={styles.toggle}
+                                        aria-expanded={opened.has(key)}
+                                        onClick={() => toggle(key)}
+                                    >
+                                        {symbol}
+                                    </button>
+                                ),
+                        },
+                        {
+                            name: 'Position',
+                            cell: ({ quantity }) => (
+                                <span data-way={wayOf(quantity)}>
+                                    {heldText(quantity)}
+                                </span>
+                            ),
+                        },
+                        { name: 'In', cell: ({ parts }) => whose(parts) },
+                        {
+                            name: 'Average price',
+                            isNumber: true,
+                            cell: ({ parts: [first, ...others] }) =>
+                                first === undefined || others.length > 0
+                                    ? ''
+                                    : priceOrNone(
+                                          first.position.averageEntryPrice,
+                                      ),
+                        },
+                        {
+                            name: 'Price',
+                            isNumber: true,
+                            cell: ({ price }) => priceOrNone(price),
+                        },
+                        {
+                            name: 'Open profit',
+                            isNumber: true,
+                            cell: ({
+                                profit,
+                                currency,
+                                price,
+                                parts: [first, ...others],
+                            }) => (
+                                <span data-way={wayOf(profit)}>
+                                    {profitIn(profit, currency)}{' '}
+                                    {first !== undefined &&
+                                        others.length === 0 && (
+                                            <small>
+                                                {percentText(
+                                                    first.position,
+                                                    price,
+                                                )}
+                                            </small>
+                                        )}
+                                </span>
+                            ),
+                        },
+                    ]}
+                />
             )}
         </section>
+    )
+}
+
+/** What one of the accounts holds of it. */
+function rowOf(holding: Holding, part: Holding['parts'][number]): Row {
+    const { book, position } = part
+
+    return {
+        key: `${keyOf(holding)} ${book.account.key}`,
+        symbol: holding.symbol,
+        quantity:
+            Number(position.quantity) * (position.side === 'long' ? 1 : -1),
+        price: book.priceOf(position),
+        profit: book.profitOf(position),
+        currency: position.valueCurrency ?? 'USD',
+        parts: [part],
+        isPart: true,
+    }
+}
+
+const whose = (parts: Holding['parts']) => {
+    const [first, ...others] = parts.map(({ book }) => book.account)
+
+    return first === undefined || others.length > 0 ? (
+        <AccountNames accounts={parts.map(({ book }) => book.account)} />
+    ) : (
+        <AccountName account={first} />
     )
 }
 
@@ -92,146 +183,3 @@ function emptyText(books: AccountBook[]): string {
         ? 'What is held here could not be read.'
         : 'No open positions.'
 }
-
-const directionOf = (quantity: number) =>
-    quantity === 0
-        ? 'Flat'
-        : `${quantity > 0 ? 'Long' : 'Short'} ${amountText(Math.abs(quantity))}`
-
-function Rows({
-    holding,
-    isOpen,
-    onToggle,
-}: {
-    holding: Holding
-    isOpen: boolean
-    onToggle: () => void
-}) {
-    const { symbol, quantity, price, profit, currency, parts } = holding
-    const [first] = parts
-    if (first === undefined) {
-        return null
-    }
-    const isOne = parts.length === 1
-
-    return (
-        <Fragment>
-            <tr>
-                <th scope="row" className={tables.symbol}>
-                    {isOne ? (
-                        symbol
-                    ) : (
-                        <button
-                            type="button"
-                            className={styles.toggle}
-                            aria-expanded={isOpen}
-                            onClick={onToggle}
-                        >
-                            {symbol}
-                        </button>
-                    )}
-                </th>
-                <td
-                    data-label="Position"
-                    data-way={
-                        quantity === 0 ? '' : quantity > 0 ? 'up' : 'down'
-                    }
-                >
-                    {directionOf(quantity)}
-                </td>
-                <td data-label="In">
-                    {isOne ? (
-                        <AccountName book={first.book} />
-                    ) : (
-                        <Accounts parts={parts} />
-                    )}
-                </td>
-                <td data-number data-label="Average price">
-                    {isOne ? priceOrNone(first.position.averageEntryPrice) : ''}
-                </td>
-                <td data-number data-label="Price">
-                    {priceOrNone(price)}
-                </td>
-                <td
-                    data-number
-                    data-label="Open profit"
-                    data-way={wayOf(profit)}
-                >
-                    {profitIn(profit, currency ?? 'USD')}{' '}
-                    {isOne && (
-                        <small>{percentText(first.position, price)}</small>
-                    )}
-                </td>
-            </tr>
-            {isOpen &&
-                !isOne &&
-                parts.map(part => (
-                    <Part key={part.book.account.key} {...part} />
-                ))}
-        </Fragment>
-    )
-}
-
-/** What one of the accounts holds of it. */
-function Part({
-    book,
-    position,
-}: {
-    book: AccountBook
-    position: HeldPosition
-}) {
-    const profit = book.profitOf(position)
-
-    return (
-        <tr className={styles.part}>
-            <th scope="row">
-                <span className="tp-hint">{positionText(position)}</span>
-            </th>
-            <td
-                data-label="Position"
-                data-way={position.side === 'long' ? 'up' : 'down'}
-            >
-                {directionOf(
-                    Number(position.quantity) *
-                        (position.side === 'long' ? 1 : -1),
-                )}
-            </td>
-            <td data-label="In">
-                <AccountName book={book} />
-            </td>
-            <td data-number data-label="Average price">
-                {priceOrNone(position.averageEntryPrice)}
-            </td>
-            <td data-number data-label="Price">
-                {priceOrNone(book.priceOf(position))}
-            </td>
-            <td data-number data-label="Open profit" data-way={wayOf(profit)}>
-                {profitIn(profit, position.valueCurrency ?? 'USD')}{' '}
-                <small>{percentText(position, book.priceOf(position))}</small>
-            </td>
-        </tr>
-    )
-}
-
-export const AccountName = ({ book: { account } }: { book: AccountBook }) => (
-    <span className={styles.name}>
-        <BrokerLogo name={account.broker} />
-        {account.label}
-    </span>
-)
-
-const Accounts = ({ parts }: { parts: Holding['parts'] }) => (
-    <span
-        className={styles.name}
-        title={listOf(parts.map(({ book }) => book.account.label))}
-    >
-        <span className={styles.stack}>
-            {[...new Set(parts.map(({ book }) => book.account.broker))].map(
-                broker => (
-                    <BrokerLogo key={broker} name={broker} />
-                ),
-            )}
-        </span>
-        {parts.length} accounts
-    </span>
-)

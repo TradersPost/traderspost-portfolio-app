@@ -7,13 +7,13 @@ For AI coding tools and for people. It shows what somebody has at their brokers,
 A page with all broker accounts of a person, live: what they are worth together, what is held and which orders wait. TypeScript, React and Vite, with
 no server of its own. It is made with the [TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit):
 
-| Package                 | What it does here                                                                           |
-| ----------------------- | ------------------------------------------------------------------------------------------- |
-| `@traderspost/accounts` | All of the numbers: accounts, positions, orders, profit, balances, their totals and wording |
-| `@traderspost/react`    | The sign-in page, the top bar, totals, broker logos, `Pending` and `useStore`               |
-| `@traderspost/sign-in`  | The sign-in to TradersPost, its tokens and their renewal                                    |
-| `@traderspost/mock`     | The pretend API of `npm run demo` and the tests                                             |
-| `@traderspost/vite`     | The security policy, the license texts and the port of the build                            |
+| Package                 | What it does here                                                                             |
+| ----------------------- | --------------------------------------------------------------------------------------------- |
+| `@traderspost/accounts` | All of the numbers: accounts, positions, orders, profit, balances, their totals and wording   |
+| `@traderspost/react`    | The components: sign-in page, top bar, totals, tables, broker logos, `Pending` and `useStore` |
+| `@traderspost/sign-in`  | The sign-in to TradersPost, its tokens and their renewal                                      |
+| `@traderspost/mock`     | The pretend API of `npm run demo` and the tests                                               |
+| `@traderspost/vite`     | The security policy, the license texts and the port of the build                              |
 
 A change of one of these is made in that repository, not in `node_modules`. How something looks is here.
 
