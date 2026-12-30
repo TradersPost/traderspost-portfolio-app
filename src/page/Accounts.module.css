@@ -1,0 +1,56 @@
+.row {
+    cursor: pointer;
+}
+.row:hover {
+    background: #131c24;
+}
+.row[data-chosen] {
+    background: var(--raised);
+    box-shadow: inset 3px 0 var(--accent);
+}
+.account {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    text-align: left;
+}
+.account strong,
+.account small {
+    display: block;
+}
+.account small {
+    color: var(--muted);
+    font-weight: 400;
+}
+.account .logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 16px;
+}
+/* The value, and how large it is beside the others. */
+.value {
+    display: inline-grid;
+    gap: 6px;
+    width: 150px;
+    font-weight: 650;
+}
+.value i {
+    justify-self: end;
+    height: 4px;
+    border-radius: 4px 0 0 4px;
+    background: var(--accent);
+    transition: width 0.4s;
+}
+@media (max-width: 760px) {
+    .value {
+        width: 100%;
+    }
+    .value i {
+        justify-self: start;
+        border-radius: 0 4px 4px 0;
+    }
+}

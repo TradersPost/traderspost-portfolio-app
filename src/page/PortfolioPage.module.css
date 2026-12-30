@@ -1,0 +1,31 @@
+.page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 36px clamp(16px, 4vw, 48px) 80px;
+}
+.none {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    padding: 20vh 24px;
+    text-align: center;
+}
+.none h1,
+.none p {
+    margin: 0;
+}
+.none p {
+    color: var(--muted);
+}
+.none a {
+    margin-top: 8px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    background: var(--button);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}

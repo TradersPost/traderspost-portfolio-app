@@ -1,0 +1,81 @@
+/* The tables of the page. On a phone each row is a card with the names of its columns in it. */
+.wrap {
+    margin-top: 10px;
+    overflow-x: auto;
+}
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.table :is(th, td) {
+    height: 44px;
+    padding: 6px 14px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+    text-align: left;
+}
+.table :is(th, td):first-child {
+    padding-left: 10px;
+}
+.table thead th {
+    height: 34px;
+    color: var(--muted);
+    font-size: 13px;
+}
+.table [data-number] {
+    text-align: right;
+}
+.table [data-number] + :not([data-number]) {
+    padding-left: 40px;
+}
+.table small {
+    font-size: 12px;
+}
+.empty {
+    margin: 10px 0 0;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+}
+/* Above what every head of a row has. */
+.table .symbol {
+    font-weight: 700;
+}
+@media (max-width: 760px) {
+    .table,
+    .table tbody {
+        display: block;
+    }
+    .table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .table tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px 12px;
+        padding: 12px 8px;
+        border-bottom: 1px solid var(--line);
+    }
+    .table tr :is(th, td):is(:first-child, :nth-child(n)) {
+        height: auto;
+        padding: 0;
+        border: 0;
+        text-align: left;
+        white-space: normal;
+    }
+    .table tr > :is(th, [data-label="In"]) {
+        grid-column: 1 / -1;
+    }
+    .table td::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+    }
+}

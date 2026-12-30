@@ -1,0 +1,101 @@
+import type { AccountBook, Portfolio } from '@traderspost/accounts'
+import { useEffect, useState } from 'react'
+import { Trails } from '../trail.ts'
+import { CONNECT_PAGE } from '../ui/brokers.ts'
+import { useStore } from '../ui/use-store.ts'
+import { Accounts } from './Accounts.tsx'
+import { Header, type Standing } from './Header.tsx'
+import { Holdings } from './Holdings.tsx'
+import { ModeSwitch } from './ModeSwitch.tsx'
+import { Orders } from './Orders.tsx'
+import styles from './PortfolioPage.module.css'
+import { Totals } from './Totals.tsx'
+
+/** Prices come faster than anyone reads. */
+const DRAW_MS = 100
+
+/** Everything the person has at their brokers, on one page. */
+export function PortfolioPage({ portfolio }: { portfolio: Portfolio }) {
+    useStore(portfolio, DRAW_MS)
+    const [trails] = useState(() => new Trails(portfolio))
+    useStore(trails)
+    useEffect(() => trails.start(), [trails])
+    const [mode, setMode] = useState<'live' | 'paper'>(() =>
+        portfolio.of('live').length > 0 ? 'live' : 'paper',
+    )
+    const [chosen, setChosen] = useState<AccountBook | null>(null)
+    const all = portfolio.of(mode)
+    const books = chosen === null ? all : [chosen]
+    if (portfolio.books.length === 0) {
+        return (
+            <>
+                <Header status="No accounts" standing="wait" />
+                <main className={styles.none}>
+                    <h1>Connect your first broker</h1>
+                    <p>Its accounts are here as soon as you have.</p>
+                    <a href={CONNECT_PAGE} target="_blank" rel="noreferrer">
+                        Connect a broker in TradersPost
+                    </a>
+                </main>
+            </>
+        )
+    }
+    const [status, standing] = statusOf(all)
+
+    return (
+        <>
+            <Header status={status} standing={standing}>
+                <ModeSwitch
+                    mode={mode}
+                    counts={{
+                        live: portfolio.of('live').length,
+                        paper: portfolio.of('paper').length,
+                    }}
+                    onChoose={next => {
+                        setMode(next)
+                        setChosen(null)
+                    }}
+                />
+            </Header>
+            <main className={styles.page}>
+                <Totals
+                    portfolio={portfolio}
+                    trails={trails}
+                    books={books}
+                    title={
+                        chosen?.account.label ??
+                        (mode === 'live' ? 'All live accounts' : 'All paper')
+                    }
+                    onAll={chosen === null ? null : () => setChosen(null)}
+                />
+                <Accounts
+                    books={all}
+                    chosen={chosen}
+                    onChoose={book =>
+                        setChosen(old => (old === book ? null : book))
+                    }
+                />
+                <Holdings portfolio={portfolio} books={books} />
+                <Orders portfolio={portfolio} books={books} />
+            </main>
+        </>
+    )
+}
+
+/** Whether what is shown moves by itself. */
+function statusOf(books: AccountBook[]): [string, Standing] {
+    const links = books.map(({ link }) => link)
+    if (links.every(link => link === 'live')) {
+        return ['Live', 'live']
+    }
+    if (links.includes('elsewhere')) {
+        return ['Open in another tab', 'part']
+    }
+    const live = links.filter(link => link === 'live').length
+
+    return links.includes('connecting')
+        ? ['Connecting', 'wait']
+        : links.includes('lost')
+          ? ['Reconnecting', 'wait']
+          : [`${live} of ${links.length} accounts live`, 'part']
+}

@@ -1,0 +1,68 @@
+# Rules for working on this app
+
+For AI coding tools and for people. It shows what somebody has at their brokers, so a wrong number matters. Read "Never break these" first.
+
+## What it is
+
+A page with all broker accounts of a person, live: what they are worth together, what is held and which orders wait. TypeScript, React and Vite, with
+no server of its own. It is made with the [TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit):
+
+| Package                 | What it does here                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------- |
+| `@traderspost/accounts` | All of the numbers: accounts, positions, orders, profit, balances, their totals and wording |
+| `@traderspost/mock`     | The pretend API of `npm run demo` and the tests                                             |
+
+A change of one of these is made in that repository, not in `node_modules`. How something looks is here.
+
+## Commands
+
+|                    |                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| `npm run demo`     | Runs it with invented accounts, at http://127.0.0.1:8900. **Use this while you work** |
+| `npm run dev`      | Runs it against TradersPost, with the accounts of whoever signs in                    |
+| `npm run check`    | Lint, types, unit tests and build. Has to pass before a change is done                |
+| `npm run test:e2e` | The built app in a browser, against the mock                                          |
+| `npm run format`   | Formats the code                                                                      |
+
+## Never break these
+
+1. **It only reads.** It asks for no permission to trade. For orders, use `@traderspost/orders`, which asks the person before each and sends it once.
+2. **Real money and paper are never added up,** and neither are two currencies.
+3. **A total says what is missing.** When the balance or the profit of an account is not known, name the account. Never count it as zero.
+4. **A total waits for all accounts.** One that grows as each account is read would look like a profit.
+5. **A refresh token is used once.** `src/traderspost/session.ts` removes it before it is sent. Sending one twice ends the sign-in.
+6. **No secret in the code or in `.env`.** `VITE_` variables end up in the page. The app needs no client secret.
+7. **No script from another site,** and no wider `Content-Security-Policy` than needed: any script in the page can read the tokens.
+8. **No polling.** Positions, orders and balances are read once, then the stream tells of changes.
+
+## Where things are
+
+|                    |                                                                    |
+| ------------------ | ------------------------------------------------------------------ |
+| `src/page/`        | The page: totals, the live line, accounts, positions and orders    |
+| `src/traderspost/` | The sign-in and the client of the API                              |
+| `src/welcome/`     | The sign-in page                                                   |
+| `src/ui/`          | What the components share: broker logos, `Pending`, `useStore`     |
+| `src/trail.ts`     | The line of what the accounts were worth since the page was opened |
+| `src/text.ts`      | Amounts with their currency, and notes about an account            |
+| `src/main.tsx`     | Shows the sign-in or the page                                      |
+| `mock/`            | Runs the app on invented accounts. Not part of the build           |
+| `test/`, `e2e/`    | Unit tests (Vitest) and browser tests (Playwright)                 |
+
+## How the code is written
+
+- A `.ts` file knows nothing of React. What changes over time is a `Store` (of `@traderspost/accounts`), and a `.tsx` file draws it with `useStore`.
+- The styles of a component are in the `.module.css` beside it. `src/styles.css` has the colors and the plain elements.
+- Types are strict. No `any`, no `!`: check, or throw with a message that says what is wrong.
+- Do not write rules for one broker: the app has to work with each one TradersPost supports, and with the next.
+- A broker is shown with `BrokerLogo` and its name beside it. Its logo comes from TradersPost and is a trademark of its owner: do not change its colors
+  or shape, and never say that a broker is a partner.
+- Profit is green and loss is red, always with its sign too. The blue of the line and the bars means nothing but size.
+- What waits for the API is as large before the answer as after it, with `Pending`, so that nothing on the screen moves.
+- A change of behavior comes with a test.
+
+## Where to look things up
+
+- The API: https://docs.traderspost.io
+- The App Kit: the `README.md` and `src/` of each package in `node_modules/@traderspost/`
+- The SDK: `node_modules/@traderspost/sdk/README.md` and its types

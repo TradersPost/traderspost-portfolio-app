@@ -1,0 +1,92 @@
+/* The colors, and how plain elements look everywhere. What belongs to one component is in the `.module.css` beside it. */
+@import "@fontsource-variable/inter";
+
+:root {
+    color-scheme: dark;
+    --page: #0e141a;
+    --raised: #151f27;
+    --line: #233644;
+    --text: #f3f6f8;
+    --muted: #8e9dac;
+    --accent: #33a5f2;
+    --up: #089981;
+    --down: #f23645;
+    --wait: #f0b429;
+    /* Behind white words, where the colors above are too light. */
+    --button: #0a74ca;
+    font:
+        14px / 1.4 "Inter Variable",
+        ui-sans-serif,
+        system-ui,
+        sans-serif;
+}
+* {
+    box-sizing: border-box;
+}
+[hidden] {
+    display: none !important;
+}
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+}
+h2 {
+    margin: 0;
+    font-size: 18px;
+}
+fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+button {
+    font: inherit;
+    color: var(--text);
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 10px;
+}
+button {
+    cursor: pointer;
+}
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+button:hover:enabled {
+    border-color: #3a5468;
+}
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+/* What goes up or makes money, and what goes down or loses it. */
+[data-way="up"] {
+    color: var(--up);
+}
+[data-way="down"] {
+    color: var(--down);
+}
+button.link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+}
+button.link:hover {
+    text-decoration: underline;
+}
+/* Only for a screen reader. */
+.hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.help {
+    margin: 8px 0 12px;
+    color: var(--muted);
+}

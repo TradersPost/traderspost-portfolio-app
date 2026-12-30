@@ -1,0 +1,38 @@
+.toggle {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: 700;
+}
+.toggle::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border: solid var(--muted);
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+    translate: 0 -2px;
+    transition: rotate 0.15s;
+}
+.toggle[aria-expanded="true"]::after {
+    rotate: 225deg;
+    translate: 0 2px;
+}
+.part {
+    background: var(--raised);
+}
+.name {
+    display: inline-flex;
+    gap: 9px;
+    align-items: center;
+}
+.stack {
+    display: flex;
+}
+.stack > * + * {
+    margin-left: -6px;
+    box-shadow: 0 0 0 2px var(--page);
+}
