@@ -1,5 +1,9 @@
 import type { AccountBook } from '@traderspost/accounts'
-import { LINK_NOTES, PRICES_REFUSED_NOTE } from '@traderspost/accounts/text'
+import {
+    LINK_NOTES,
+    PRICES_DELAYED_NOTE,
+    PRICES_REFUSED_NOTE,
+} from '@traderspost/accounts/text'
 
 /** What a person should know about an account before they trust its numbers, or empty. */
 export function noteOf({
@@ -8,6 +12,7 @@ export function noteOf({
     balance,
     link,
     arePricesRefused,
+    arePricesDelayed,
 }: AccountBook): string {
     if (!account.enabled) {
         return 'Turned off in TradersPost'
@@ -26,7 +31,12 @@ export function noteOf({
         return PRICES_REFUSED_NOTE
     }
 
-    return read === 'loading' || link === 'connecting'
-        ? ''
-        : (LINK_NOTES[link] ?? '')
+    const linkNote =
+        read === 'loading' || link === 'connecting'
+            ? ''
+            : (LINK_NOTES[link] ?? '')
+
+    return [linkNote, arePricesDelayed ? PRICES_DELAYED_NOTE : '']
+        .filter(note => note !== '')
+        .join('. ')
 }

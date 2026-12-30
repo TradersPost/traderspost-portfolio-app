@@ -18,5 +18,9 @@ test('says why the numbers of an account cannot be trusted', () => {
     )
     expect(noteWith({ balance: { state: 'unreported' } })).toMatch(/balance/)
     expect(noteWith({ link: 'lost' })).toMatch(/Reconnecting/)
+    expect(noteWith({ arePricesDelayed: true })).toBe('Delayed prices')
+    expect(noteWith({ link: 'unsupported', arePricesDelayed: true })).toBe(
+        'No live updates for this account. Delayed prices',
+    )
     expect(noteWith({ account: { enabled: false } })).toMatch(/Turned off/)
 })
