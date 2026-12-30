@@ -2,11 +2,35 @@
 
 **All your broker accounts on one page, live.** What they are worth together, what you hold in them, and which orders wait, with any broker
 [TradersPost](https://traderspost.io) supports. Built with React and the
-[TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit), and made to be forked: start your own app from it.
+[TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit).
+
+**Made to be changed by you and your AI coding agent:** take it as the start of [your own app](#build-your-own-app-from-it).
 
 ![All live accounts: their value together, today's profit, a live line, and each account below. All data is invented](docs/screenshot.png)
 
 > **A demo, not trading advice.** It can only look: it asks for no permission to place, change or cancel an order.
+
+## Build your own app from it
+
+**This repository is a starting point for you and an AI coding agent,** such as [Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex) or [Cursor](https://cursor.com). You say what
+your app should do, and the agent changes the code. The parts that are hard to get right are here already: the sign-in, live balances, positions and orders of every broker, and totals that add up.
+
+1. **Get the code** and run it with invented accounts, as [below](#try-it-in-a-minute).
+2. **Open the folder in your agent** and tell it what you want to make:
+
+    ```text
+    Read README.md and AGENTS.md first. I want to turn this demo into my own app:
+    a dashboard for the screen on my wall: my total in large numbers, and my accounts grouped by broker.
+
+    Ask me what you need to know, and show me a short plan before you change anything.
+    Try it out with the invented accounts of `npm run demo`, never with a live account.
+    When it works, run `npm run check` and `npm run test:e2e`, and show me how it looks.
+    ```
+
+3. **Look at it, and ask for the next change.** There are more ideas under [Make it yours](#make-it-yours).
+
+[AGENTS.md](AGENTS.md) is written for the agent: where things are, how to test a change, and what must never break, such as adding real money and paper together.
+Most agents read it by themselves.
 
 ## Try it in a minute
 
@@ -82,7 +106,7 @@ portfolio.onChange(() => {
 
 ## Make it yours
 
-Fork it, run `npm run demo`, and change it. [AGENTS.md](AGENTS.md) tells AI coding tools how the app works and what must not break. Some ideas:
+Some ideas to ask your agent for:
 
 - "Group my accounts by broker."
 - "Show how much of my money is in each symbol."
