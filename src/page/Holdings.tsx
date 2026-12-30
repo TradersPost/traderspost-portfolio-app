@@ -6,14 +6,15 @@ import type {
 } from '@traderspost/accounts'
 import {
     amountText,
+    listOf,
     percentText,
     positionText,
     priceOrNone,
+    profitIn,
     wayOf,
 } from '@traderspost/accounts/text'
+import { BrokerLogo } from '@traderspost/react'
 import { Fragment, useState } from 'react'
-import { listOf, profitIn } from '../text.ts'
-import { BrokerLogo } from '../ui/BrokerLogo.tsx'
 import styles from './Holdings.module.css'
 import tables from './tables.module.css'
 
@@ -184,7 +185,7 @@ function Part({
     return (
         <tr className={styles.part}>
             <th scope="row">
-                <span className="hint">{positionText(position)}</span>
+                <span className="tp-hint">{positionText(position)}</span>
             </th>
             <td
                 data-label="Position"

@@ -1,6 +1,5 @@
-import { when } from '@traderspost/accounts/text'
+import { amountIn, profitIn, when } from '@traderspost/accounts/text'
 import { type PointerEvent, useState } from 'react'
-import { amountIn, profitIn } from '../text.ts'
 import { type Moment, pointsOf } from '../trail.ts'
 import styles from './Trail.module.css'
 

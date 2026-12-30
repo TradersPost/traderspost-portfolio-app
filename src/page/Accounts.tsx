@@ -1,8 +1,12 @@
 import type { AccountBook } from '@traderspost/accounts'
-import { wayOf } from '@traderspost/accounts/text'
-import { amountIn, noteOf, percentIn, profitIn } from '../text.ts'
-import { BrokerLogo } from '../ui/BrokerLogo.tsx'
-import { Pending } from '../ui/Pending.tsx'
+import {
+    amountIn,
+    profitIn,
+    signedPercent,
+    wayOf,
+} from '@traderspost/accounts/text'
+import { BrokerLogo, Pending } from '@traderspost/react'
+import { noteOf } from '../text.ts'
 import styles from './Accounts.module.css'
 import tables from './tables.module.css'
 
@@ -143,7 +147,7 @@ function Row({
                 data-way={wayOf(worth?.day ?? null)}
             >
                 {amount(profitIn(worth?.day ?? null, currency))}{' '}
-                <small>{percentIn(worth?.dayPercent ?? null)}</small>
+                <small>{signedPercent(worth?.dayPercent ?? null)}</small>
             </td>
             <td data-number data-label="Open profit" data-way={wayOf(open)}>
                 {amount(profitIn(open, currency))}

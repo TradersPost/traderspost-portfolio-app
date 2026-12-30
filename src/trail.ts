@@ -1,9 +1,5 @@
-import {
-    type AccountBook,
-    type Portfolio,
-    Store,
-    type Total,
-} from '@traderspost/accounts'
+import { type Portfolio, Store, type Total } from '@traderspost/accounts'
+import { isLoading } from '@traderspost/react'
 
 /** One moment of the line. */
 export interface Moment {
@@ -96,7 +92,3 @@ export class Trails extends Store {
 
 const keyOf = ({ currency, accounts }: Total) =>
     [currency, ...accounts.map(({ key }) => key)].join()
-
-/** A sum that grows with every account that is read would look like a profit. */
-export const isLoading = (books: AccountBook[]): boolean =>
-    books.some(({ balance }) => balance.state === 'loading')

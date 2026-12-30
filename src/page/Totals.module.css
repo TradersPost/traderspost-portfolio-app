@@ -5,57 +5,31 @@
     margin: 0;
     font-size: 15px;
     font-weight: 600;
-    color: var(--muted);
+    color: var(--tp-muted);
 }
 .totals h1 button {
     font-size: 13px;
     font-weight: 400;
 }
-.total {
+/* The one number of this page is larger than elsewhere, with the line beside it. */
+.totals :global(.tp-total) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 24px 48px;
     align-items: end;
     min-height: 166px;
 }
-.total + .total {
+.totals :global(.tp-total + .tp-total) {
     margin-top: 28px;
 }
-.value {
-    margin: 6px 0 14px;
+.totals :global(.tp-total-value) {
+    margin-top: 6px;
     font-size: clamp(40px, 5.4vw, 72px);
-    font-weight: 750;
     line-height: 1;
     letter-spacing: -0.04em;
 }
-.totals dl {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 36px;
-    margin: 0;
-    font-size: 17px;
-}
-.totals dt {
-    font-size: 13px;
-    color: var(--muted);
-}
-.totals dd {
-    margin: 0;
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
-}
-.totals small {
-    margin-left: 4px;
-    font-size: 14px;
-    font-weight: 400;
-}
-.without {
-    margin: 12px 0 0;
-    color: var(--muted);
-    font-size: 13px;
-}
 @media (max-width: 800px) {
-    .total {
+    .totals :global(.tp-total) {
         grid-template-columns: minmax(0, 1fr);
     }
 }

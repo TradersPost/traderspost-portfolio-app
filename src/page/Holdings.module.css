@@ -11,7 +11,7 @@
     content: "";
     width: 6px;
     height: 6px;
-    border: solid var(--muted);
+    border: solid var(--tp-muted);
     border-width: 0 1.5px 1.5px 0;
     rotate: 45deg;
     translate: 0 -2px;
@@ -22,7 +22,7 @@
     translate: 0 2px;
 }
 .part {
-    background: var(--raised);
+    background: var(--tp-raised);
 }
 .name {
     display: inline-flex;
@@ -34,5 +34,5 @@
 }
 .stack > * + * {
     margin-left: -6px;
-    box-shadow: 0 0 0 2px var(--page);
+    box-shadow: 0 0 0 2px var(--tp-page);
 }
