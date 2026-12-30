@@ -19,7 +19,7 @@ A change of one of these is made in that repository, not in `node_modules`. How 
 
 ## Commands
 
-|                    |                                                                                       |
+| Command            | What it does                                                                          |
 | ------------------ | ------------------------------------------------------------------------------------- |
 | `npm run demo`     | Runs it with invented accounts, at http://127.0.0.1:8900. **Use this while you work** |
 | `npm run dev`      | Runs it against TradersPost, with the accounts of whoever signs in                    |
@@ -40,13 +40,14 @@ A change of one of these is made in that repository, not in `node_modules`. How 
 
 ## Where things are
 
-|                    |                                                                    |
+| Where              | What is in it                                                      |
 | ------------------ | ------------------------------------------------------------------ |
 | `src/page/`        | The page: totals, the live line, accounts, positions and orders    |
 | `src/traderspost/` | The sign-in and the client of the API                              |
 | `src/welcome/`     | The words of the sign-in page                                      |
 | `src/trail.ts`     | The line of what the accounts were worth since the page was opened |
 | `src/text.ts`      | Notes about an account                                             |
+| `src/theme.ts`     | Dark or light, made before anything is drawn                       |
 | `src/main.tsx`     | Shows the sign-in or the page                                      |
 | `mock/`            | Runs the app on invented accounts. Not part of the build           |
 | `test/`, `e2e/`    | Unit tests (Vitest) and browser tests (Playwright)                 |
@@ -61,6 +62,9 @@ A change of one of these is made in that repository, not in `node_modules`. How 
   or shape, and never say that a broker is a partner.
 - Profit is green and loss is red, always with its sign too. The blue of the line and the bars means nothing but size.
 - What waits for the API is as large before the answer as after it, with `Pending`, so that nothing on the screen moves.
+- What the app remembers goes through `readStored`, `writeStored` and `onStored` of `@traderspost/accounts`, never straight to `localStorage`: then one
+  `setStorage` keeps all of it on a server. Look at what comes back before you use it, as it can be of an older version.
+- Colors are the variables of the App Kit (`--tp-text`, `--tp-raised`, `--tp-line` and so on), so that the light theme works too.
 - A change of behavior comes with a test.
 
 ## Where to look things up
