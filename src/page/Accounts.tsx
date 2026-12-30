@@ -5,10 +5,9 @@ import {
     signedPercent,
     wayOf,
 } from '@traderspost/accounts/text'
-import { BrokerLogo, Pending } from '@traderspost/react'
+import { BrokerLogo, Pending, Table } from '@traderspost/react'
 import { noteOf } from '../text.ts'
 import styles from './Accounts.module.css'
-import tables from './tables.module.css'
 
 /** Each account in a row. A click shows only that one in the rest of the page. */
 export function Accounts({
@@ -30,134 +29,163 @@ export function Accounts({
     return (
         <section>
             <h2>Accounts</h2>
-            <div className={tables.wrap}>
-                <table className={tables.table}>
-                    <thead>
-                        <tr>
-                            <th scope="col">Account</th>
-                            <th scope="col" data-number>
-                                Value
-                            </th>
-                            <th scope="col" data-number>
-                                Today
-                            </th>
-                            <th scope="col" data-number>
-                                Open profit
-                            </th>
-                            <th scope="col" data-number>
-                                Positions
-                            </th>
-                            <th scope="col" data-number>
-                                Open orders
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {books.map(book => (
-                            <Row
-                                key={book.account.key}
+            <Table
+                cards="named"
+                rows={books}
+                keyOfRow={({ account }) => account.key}
+                isChosen={book => book === chosen}
+                onOpen={onChoose}
+                columns={[
+                    {
+                        name: 'Account',
+                        isHead: true,
+                        cell: book => (
+                            <Name
+                                book={book}
+                                isChosen={book === chosen}
+                                onChoose={() => onChoose(book)}
+                            />
+                        ),
+                    },
+                    {
+                        name: 'Value',
+                        isNumber: true,
+                        cell: book => (
+                            <Value
                                 book={book}
                                 largest={
                                     largest.get(
                                         book.balance.now?.currency ?? '',
                                     ) ?? 0
                                 }
-                                isChosen={book === chosen}
-                                onChoose={() => onChoose(book)}
                             />
-                        ))}
-                    </tbody>
-                </table>
-            </div>
+                        ),
+                    },
+                    {
+                        name: 'Today',
+                        isNumber: true,
+                        cell: ({ balance: { state, now } }) => (
+                            <Amount
+                                isLoading={state === 'loading'}
+                                amount={now?.day ?? null}
+                                currency={now?.currency}
+                                percent={signedPercent(now?.dayPercent ?? null)}
+                            />
+                        ),
+                    },
+                    {
+                        name: 'Open profit',
+                        isNumber: true,
+                        cell: ({
+                            balance: { state, now },
+                            read,
+                            openProfit,
+                        }) => (
+                            <Amount
+                                isLoading={state === 'loading'}
+                                amount={
+                                    now?.open ??
+                                    (read === 'ready' ? openProfit : null)
+                                }
+                                currency={now?.currency}
+                            />
+                        ),
+                    },
+                    {
+                        name: 'Positions',
+                        isNumber: true,
+                        cell: book => countOf(book, book.positions.size),
+                    },
+                    {
+                        name: 'Open orders',
+                        isNumber: true,
+                        cell: book => countOf(book, book.working.length),
+                    },
+                ]}
+            />
         </section>
     )
 }
 
-function Row({
+/** The button does what a click on the row does, for a keyboard. */
+function Name({
     book,
-    largest,
     isChosen,
     onChoose,
 }: {
     book: AccountBook
-    largest: number
     isChosen: boolean
     onChoose: () => void
 }) {
-    const { account, balance, read } = book
-    const worth = balance.now
-    const isLoading = balance.state === 'loading'
-    const currency = worth?.currency ?? 'USD'
+    const { broker, label } = book.account
     const note = noteOf(book)
-    const amount = (text: string) =>
-        isLoading ? <Pending width="8ch" /> : text
-    const count = (number: number) =>
-        read === 'loading' ? (
-            <Pending width="2ch" />
-        ) : read === 'failed' ? (
-            '–'
-        ) : (
-            number
-        )
-    const open = worth?.open ?? (read === 'ready' ? book.openProfit : null)
 
     return (
-        // The button in it does the same with a keyboard.
-        <tr
-            className={styles.row}
-            data-chosen={isChosen || undefined}
-            aria-busy={isLoading || undefined}
+        <button
+            type="button"
+            className={styles.account}
+            aria-pressed={isChosen}
             onClick={onChoose}
         >
-            <th scope="row">
-                <button
-                    type="button"
-                    className={styles.account}
-                    aria-pressed={isChosen}
-                    onClick={event => {
-                        event.stopPropagation()
-                        onChoose()
-                    }}
-                >
-                    <BrokerLogo
-                        name={account.broker}
-                        className={styles.logo ?? ''}
-                    />
-                    <span>
-                        <strong>{account.label}</strong>
-                        {note !== '' && <small>{note}</small>}
-                    </span>
-                </button>
-            </th>
-            <td data-number data-label="Value">
-                <span className={styles.value}>
-                    {amount(
-                        worth === null ? '–' : amountIn(worth.value, currency),
-                    )}
-                    <i
-                        style={{
-                            width: `${largest > 0 ? Math.max(0, (100 * (worth?.value ?? 0)) / largest) : 0}%`,
-                        }}
-                    />
-                </span>
-            </td>
-            <td
-                data-number
-                data-label="Today"
-                data-way={wayOf(worth?.day ?? null)}
-            >
-                {amount(profitIn(worth?.day ?? null, currency))}{' '}
-                <small>{signedPercent(worth?.dayPercent ?? null)}</small>
-            </td>
-            <td data-number data-label="Open profit" data-way={wayOf(open)}>
-                {amount(profitIn(open, currency))}
-            </td>
-            <td data-number data-label="Positions">
-                {count(book.positions.size)}
-            </td>
-            <td data-number data-label="Open orders">
-                {count(book.working.length)}
-            </td>
-        </tr>
+            <BrokerLogo name={broker} className={styles.logo ?? ''} />
+            <span>
+                <strong>{label}</strong>
+                {note !== '' && <small>{note}</small>}
+            </span>
+        </button>
     )
 }
+
+/** What it is worth, and how large that is beside the others. */
+function Value({
+    book: {
+        balance: { state, now },
+    },
+    largest,
+}: {
+    book: AccountBook
+    largest: number
+}) {
+    const part = largest > 0 ? Math.max(0, (now?.value ?? 0) / largest) : 0
+
+    return (
+        <span className={styles.value}>
+            {state === 'loading' ? (
+                <Pending width="8ch" />
+            ) : now === null ? (
+                '–'
+            ) : (
+                amountIn(now.value, now.currency)
+            )}
+            <i style={{ width: `${100 * part}%` }} />
+        </span>
+    )
+}
+
+const Amount = ({
+    isLoading,
+    amount,
+    currency = 'USD',
+    percent = '',
+}: {
+    isLoading: boolean
+    amount: number | null
+    currency?: string | undefined
+    percent?: string
+}) =>
+    isLoading ? (
+        <Pending width="8ch" />
+    ) : (
+        <span data-way={wayOf(amount)}>
+            {profitIn(amount, currency)} <small>{percent}</small>
+        </span>
+    )
+
+const countOf = ({ read }: AccountBook, count: number) =>
+    read === 'loading' ? (
+        <Pending width="2ch" />
+    ) : read === 'failed' ? (
+        '–'
+    ) : (
+        count
+    )

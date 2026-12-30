@@ -1,17 +1,22 @@
 import type { AccountBook, Portfolio } from '@traderspost/accounts'
-import { CONNECT_PAGE, TopBar, useStore } from '@traderspost/react'
+import { CONNECT_PAGE, Segments, TopBar, useStore } from '@traderspost/react'
 import { useEffect, useState } from 'react'
 import { signIn } from '../traderspost/sign-in.ts'
 import { Trails } from '../trail.ts'
 import { Accounts } from './Accounts.tsx'
 import { Holdings } from './Holdings.tsx'
-import { ModeSwitch } from './ModeSwitch.tsx'
 import { Orders } from './Orders.tsx'
 import styles from './PortfolioPage.module.css'
 import { Totals } from './Totals.tsx'
 
 /** Prices come faster than anyone reads. */
 const DRAW_MS = 100
+
+/** Real money or paper: the two are never added up. */
+const MODES = [
+    ['live', 'Live'],
+    ['paper', 'Paper'],
+] as const
 
 const signOut = () => signIn.end()
 
@@ -46,14 +51,19 @@ export function PortfolioPage({ portfolio }: { portfolio: Portfolio }) {
     return (
         <>
             <TopBar status={status} kind={kind} onSignOut={signOut}>
-                <ModeSwitch
-                    mode={mode}
-                    counts={{
-                        live: portfolio.of('live').length,
-                        paper: portfolio.of('paper').length,
-                    }}
+                <Segments
+                    label="Accounts to show"
+                    name="mode"
+                    value={mode}
+                    options={MODES.map(([one, name]) => [
+                        one,
+                        `${name} ${portfolio.of(one).length}`,
+                    ])}
+                    disabled={MODES.map(([one]) => one).filter(
+                        one => portfolio.of(one).length === 0,
+                    )}
                     onChoose={next => {
-                        setMode(next)
+                        setMode(next === 'live' ? 'live' : 'paper')
                         setChosen(null)
                     }}
                 />

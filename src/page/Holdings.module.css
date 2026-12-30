@@ -21,18 +21,9 @@
     rotate: 225deg;
     translate: 0 2px;
 }
-.part {
-    background: var(--tp-raised);
-}
-.name {
-    display: inline-flex;
-    gap: 9px;
-    align-items: center;
-}
-.stack {
-    display: flex;
-}
-.stack > * + * {
-    margin-left: -6px;
-    box-shadow: 0 0 0 2px var(--tp-page);
+.empty {
+    margin: 10px 0 0;
+    padding: 22px 0;
+    border-top: 1px solid var(--tp-line);
+    color: var(--tp-muted);
 }

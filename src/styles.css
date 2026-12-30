@@ -11,3 +11,16 @@
     margin: 8px 0 12px;
     color: var(--tp-muted);
 }
+/* More room in the tables, which are most of the page. */
+.tp-table {
+    margin-top: 10px;
+    font-size: 14px;
+}
+@media (min-width: 641px) {
+    .tp-table :is(th, td) {
+        height: 44px;
+    }
+    section:has(> .tp-table) {
+        overflow-x: auto;
+    }
+}
