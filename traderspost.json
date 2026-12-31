@@ -1,0 +1,15 @@
+{
+    "name": "traderspost-portfolio-demo",
+    "description": "All accounts on one page, without trading, in the browser",
+    "client": {
+        "language": "typescript",
+        "platform": "react",
+        "folder": ".",
+        "install": ["npm", "ci"],
+        "start": ["npm", "run", "dev"],
+        "demo": ["npm", "run", "demo"],
+        "test": ["npm", "test"],
+        "apiVariable": "VITE_TRADERSPOST_API",
+        "nameIn": ["package.json", "package-lock.json"]
+    }
+}
