@@ -1,5 +1,5 @@
 {
-    "name": "traderspost-portfolio-demo",
+    "name": "traderspost-portfolio-app",
     "description": "All accounts on one page, without trading, in the browser",
     "client": {
         "language": "typescript",

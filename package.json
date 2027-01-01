@@ -1,5 +1,5 @@
 {
-    "name": "traderspost-portfolio-demo",
+    "name": "traderspost-portfolio-app",
     "version": "0.1.0",
     "description": "Live portfolio of all your broker accounts, built with the TradersPost TypeScript SDK",
     "license": "Apache-2.0",
