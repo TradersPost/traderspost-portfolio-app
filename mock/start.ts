@@ -2,14 +2,13 @@
 
 import { startMock } from '@traderspost/mock'
 import { build, createServer, preview } from 'vite'
-import { ACCOUNTS, placeOrders } from './accounts.ts'
+import { ACCOUNTS } from './accounts.ts'
 
-const mock = await startMock({
+const { url } = await startMock({
     port: Number(process.env.MOCK_PORT ?? 8901),
     accounts: ACCOUNTS,
 })
-await placeOrders(mock)
-process.env.VITE_TRADERSPOST_API = mock.url
+process.env.VITE_TRADERSPOST_API = url
 if (process.argv.includes('--built')) {
     const outDir = 'dist-mock'
     await build({ build: { outDir }, logLevel: 'warn' })
