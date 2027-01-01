@@ -1,14 +1,14 @@
-# TradersPost portfolio demo
+# TradersPost Portfolio
 
 **All your broker accounts on one page, live.** What they are worth together, what you hold in them, and which orders wait, with any broker
 [TradersPost](https://traderspost.io) supports. Built with React and the
 [TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit).
 
-**Made to be changed by you and your AI coding agent:** take it as the start of [your own app](#build-your-own-app-from-it).
+**An official TradersPost app, made to be changed by you and your AI coding agent:** take it as the start of [your own app](#build-your-own-app-from-it).
 
 ![All live accounts: their value together, today's profit, a live line, and each account below. All data is invented](docs/screenshot.png)
 
-> **A demo, not trading advice.** It can only look: it asks for no permission to place, change or cancel an order.
+> **Not trading advice.** It can only look: it asks for no permission to place, change or cancel an order.
 
 ## Build your own app from it
 
@@ -19,7 +19,7 @@ your app should do, and the agent changes the code. The parts that are hard to g
 2. **Open the folder in your agent** and tell it what you want to make:
 
     ```text
-    Read README.md and AGENTS.md first. I want to turn this demo into my own app:
+    Read README.md and AGENTS.md first. I want to turn this app into my own:
     a dashboard for the screen on my wall: my total in large numbers, and my accounts grouped by broker.
 
     Ask me what you need to know, and show me a short plan before you change anything.
@@ -37,8 +37,8 @@ Most agents read it by themselves.
 You need [Node](https://nodejs.org) 24 or newer, and no account:
 
 ```bash
-git clone https://github.com/TradersPost/traderspost-portfolio-demo.git
-cd traderspost-portfolio-demo
+git clone https://github.com/TradersPost/traderspost-portfolio-app.git
+cd traderspost-portfolio-app
 npm ci
 npm run demo
 ```
@@ -155,7 +155,7 @@ and those of the brokers are trademarks of their owners, and only show what Trad
 | `npm run check`    | Lint, types, unit tests and build                                                  |
 | `npm run test:e2e` | The browser tests. The first time, run `npx playwright install chromium` before it |
 
-For a chart with an order form, see the [chart demo](https://github.com/TradersPost/traderspost-chart-demo).
+For a chart with an order form, see the [Chart app](https://github.com/TradersPost/traderspost-chart-app).
 
 ## Contributing
 
