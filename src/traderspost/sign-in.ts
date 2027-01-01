@@ -5,6 +5,8 @@ import { API } from '../config.ts'
 export const signIn = new SignIn({
     appName: 'TradersPost Portfolio',
     api: API,
+    // When it is opened to sign in at once.
+    scopes: LOOK_SCOPES,
 })
 
 /** Goes to TradersPost. This app only looks: it asks for nothing that could send an order. */
