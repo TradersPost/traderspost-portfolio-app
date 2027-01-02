@@ -1,18 +1,18 @@
 .account {
     display: flex;
     gap: 12px;
-    align-items: center;
+    justify-content: start;
     padding: 6px 0;
-    border: 0;
     background: none;
     text-align: left;
+    white-space: normal;
 }
 .account strong,
 .account small {
     display: block;
 }
 .account small {
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
     font-weight: 400;
 }
 .account .logo {
@@ -32,7 +32,7 @@
     justify-self: end;
     height: 4px;
     border-radius: 4px 0 0 4px;
-    background: var(--tp-accent);
+    background: var(--link);
     transition: width 0.4s;
 }
 @media (max-width: 640px) {

@@ -18,14 +18,11 @@
     margin: 0;
 }
 .none p {
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
 }
 .none a {
+    height: 40px;
     margin-top: 8px;
-    padding: 11px 18px;
-    border-radius: 8px;
-    background: var(--tp-button);
-    color: #fff;
-    font-weight: 700;
+    padding-inline: 18px;
     text-decoration: none;
 }

@@ -5,7 +5,7 @@ import {
     signedPercent,
     wayOf,
 } from '@traderspost/accounts/text'
-import { BrokerLogo, Pending, Table } from '@traderspost/react'
+import { BrokerLogo, Button, Pending, Table } from '@traderspost/react'
 import { noteOf } from '../text.ts'
 import styles from './Accounts.module.css'
 
@@ -121,8 +121,9 @@ function Name({
     const note = noteOf(book)
 
     return (
-        <button
-            type="button"
+        <Button
+            look="bare"
+            size="none"
             className={styles.account}
             aria-pressed={isChosen}
             onClick={onChoose}
@@ -132,7 +133,7 @@ function Name({
                 <strong>{label}</strong>
                 {note !== '' && <small>{note}</small>}
             </span>
-        </button>
+        </Button>
     )
 }
 

@@ -6,7 +6,7 @@ import {
     profitIn,
     wayOf,
 } from '@traderspost/accounts/text'
-import { AccountName, AccountNames, Table } from '@traderspost/react'
+import { AccountName, AccountNames, Button, Table } from '@traderspost/react'
 import { useState } from 'react'
 import styles from './Holdings.module.css'
 
@@ -79,18 +79,21 @@ export function Holdings({
                             isHead: true,
                             cell: ({ key, symbol, parts, isPart }) =>
                                 isPart ? (
-                                    <span className="tp-hint">{symbol}</span>
+                                    <span className={styles.hint}>
+                                        {symbol}
+                                    </span>
                                 ) : parts.length === 1 ? (
                                     symbol
                                 ) : (
-                                    <button
-                                        type="button"
+                                    <Button
+                                        look="bare"
+                                        size="none"
                                         className={styles.toggle}
                                         aria-expanded={opened.has(key)}
                                         onClick={() => toggle(key)}
                                     >
                                         {symbol}
-                                    </button>
+                                    </Button>
                                 ),
                         },
                         {
