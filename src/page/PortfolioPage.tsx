@@ -7,6 +7,7 @@ import {
     TopBar,
     useStore,
 } from '@traderspost/react'
+import { buttonVariants } from '@traderspost/ui/button'
 import { useEffect, useState } from 'react'
 import { theme } from '../theme.ts'
 import { signIn } from '../traderspost/sign-in.ts'
@@ -53,7 +54,12 @@ export function PortfolioPage({
                 <main className={styles.none}>
                     <h1>Connect your first broker</h1>
                     <p>Its accounts are here as soon as you have.</p>
-                    <a href={CONNECT_PAGE} target="_blank" rel="noreferrer">
+                    <a
+                        href={CONNECT_PAGE}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={buttonVariants({ size: 'lg' })}
+                    >
                         Connect a broker in TradersPost
                     </a>
                 </main>

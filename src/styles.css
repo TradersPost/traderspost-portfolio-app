@@ -1,15 +1,15 @@
-/* The colors and plain elements are those of the App Kit: `--tp-accent` and the others can be set here. What belongs to one component is in the `.module.css` beside it. */
+/* The colors are those of the App Kit: `--primary` and the others can be set here. What belongs to one component is in the `.module.css` beside it. */
 @import "@fontsource-variable/inter";
-@import "@traderspost/react/theme.css";
+@import "@traderspost/ui/theme.css";
 @import "@traderspost/react/styles.css";
 
 /* In line with the page under it. */
 .tp-bar {
     padding-inline: clamp(16px, 4vw, 48px);
 }
-.help {
-    margin: 8px 0 12px;
-    color: var(--tp-muted);
+h2 {
+    margin: 0;
+    font-size: 18px;
 }
 /* More room in the tables, which are most of the page. */
 .tp-table {

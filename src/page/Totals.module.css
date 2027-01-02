@@ -5,7 +5,7 @@
     margin: 0;
     font-size: 15px;
     font-weight: 600;
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
 }
 .totals h1 button {
     font-size: 13px;

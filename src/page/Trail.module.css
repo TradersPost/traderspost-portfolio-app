@@ -3,20 +3,20 @@
     min-width: 0;
 }
 .trail figcaption {
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
     font-size: 13px;
     text-align: right;
 }
 .trail strong {
     margin-left: 6px;
-    color: var(--tp-text);
+    color: var(--foreground);
     font-variant-numeric: tabular-nums;
 }
 .plot {
     position: relative;
     height: 120px;
     margin-top: 14px;
-    border-bottom: 1px solid var(--tp-line);
+    border-bottom: 1px solid var(--border);
     touch-action: pan-y;
 }
 .plot svg {
@@ -27,14 +27,14 @@
 }
 .plot polyline {
     fill: none;
-    stroke: var(--tp-accent);
+    stroke: var(--link);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
 }
 .plot polygon {
-    fill: var(--tp-accent);
+    fill: var(--link);
     opacity: 0.1;
 }
 .now {
@@ -43,12 +43,12 @@
     height: 8px;
     margin: -4px;
     border-radius: 50%;
-    background: var(--tp-accent);
-    box-shadow: 0 0 0 2px var(--tp-page);
+    background: var(--link);
+    box-shadow: 0 0 0 2px var(--background);
 }
 .cross {
     position: absolute;
     inset: 0 auto 0;
     width: 1px;
-    background: var(--tp-muted);
+    background: var(--muted-foreground);
 }

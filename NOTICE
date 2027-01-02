@@ -9,13 +9,23 @@ The names of brokers, and their logos, which the app loads from TradersPost, are
 trademarks of their owners. They only identify what TradersPost connects to, and mean no
 affiliation, sponsorship or endorsement. The license does not cover them either.
 
-This product includes the software and the font below. React draws the page.
+This product includes the software and the font below. React draws the page,
+and its components are those of shadcn/ui with what they need.
 
 --------------------------------------------------------------------------------
-React, react, react-dom and scheduler, under the MIT License
+React, react, react-dom, scheduler and use-sync-external-store, shadcn/ui, in
+@traderspost/ui, and cn, Base UI, @base-ui, clsx, Tailwind CSS, tw-animate-css, and Floating UI, @floating-ui,
+under the MIT License
 --------------------------------------------------------------------------------
 
 Copyright (c) Meta Platforms, Inc. and affiliates.
+Copyright (c) 2023 shadcn
+Copyright (c) 2026 shadcn
+Copyright (c) 2019 Material-UI SAS
+Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
+Copyright (c) Tailwind Labs, Inc.
+Copyright (c) 2025 Wombosvideo
+Copyright (c) 2021-present Floating UI contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -34,6 +44,32 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+--------------------------------------------------------------------------------
+Lucide, lucide-react, under the ISC License, and those of its icons that come
+from Feather, Copyright (c) 2013-present Cole Bemis, under the MIT License above
+--------------------------------------------------------------------------------
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+--------------------------------------------------------------------------------
+Class Variance Authority, class-variance-authority, under the Apache License,
+Version 2.0
+--------------------------------------------------------------------------------
+
+Copyright 2022 Joe Bell
 
 --------------------------------------------------------------------------------
 Inter, @fontsource-variable/inter, under the SIL Open Font License, Version 1.1

@@ -1,5 +1,5 @@
 import type { AccountBook, Portfolio } from '@traderspost/accounts'
-import { Totals as Sums } from '@traderspost/react'
+import { Button, Totals as Sums } from '@traderspost/react'
 import type { Trails } from '../trail.ts'
 import styles from './Totals.module.css'
 import { Trail } from './Trail.tsx'
@@ -23,9 +23,9 @@ export const Totals = ({
         <h1>
             {title}
             {onAll !== null && (
-                <button type="button" className="tp-link" onClick={onAll}>
+                <Button look="link" onClick={onAll}>
                     Show all accounts
-                </button>
+                </Button>
             )}
         </h1>
         <Sums
